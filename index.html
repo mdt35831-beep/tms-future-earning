@@ -68,6 +68,28 @@
 </head>
 <body class="cyber-grid min-h-screen">
 
+  <!-- Independent splash fallback: works even if the main app script fails. -->
+  <script>
+    (function () {
+      function releaseIntro() {
+        var overlay = document.getElementById('introOverlay');
+        if (!overlay) return;
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+        overlay.classList.add('hidden');
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        var skip = document.querySelector('#introOverlay button');
+        if (skip) skip.addEventListener('click', releaseIntro);
+        window.setTimeout(releaseIntro, 2500);
+      }, { once: true });
+      window.addEventListener('error', function (event) {
+        console.error('TMS startup error:', event.message || event.error || 'Unknown error');
+        window.setTimeout(releaseIntro, 0);
+      });
+    })();
+  </script>
+
   <!-- INTRO SPLASH SCREEN -->
   <div id="introOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040906]/98 backdrop-blur-md transition-opacity duration-300 px-6 text-center">
     <div class="float-crown text-yellow-400 text-5xl mb-3"><i class="fa-solid fa-crown"></i></div>
@@ -295,16 +317,4 @@
             </div>
             <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
               <div>
-                <div class="text-2xl text-rose-500 mb-2"><i class="fa-brands fa-youtube"></i></div>
-                <div class="font-extrabold">Watch Ads</div>
-                <div class="text-xs text-slate-400 mb-4">Earn ৳ 5 per ad!</div>
-              </div>
-              <button onclick="switchSection('ads')" class="btn-neon w-full py-2 rounded-xl font-extrabold text-xs cursor-pointer">Watch Now →</button>
-            </div>
-            <div id="card-admin-panel" class="glass-card rounded-2xl p-4 flex flex-col justify-between">
-              <div>
-                <div class="text-2xl text-amber-400 mb-2"><i class="fa-solid fa-shield-halved"></i></div>
-                <div class="font-extrabold">Admin Panel</div>
-                <div class="text-xs text-slate-400 mb-4">Manage Users & A–Z</div>
-              </div>
-              <button onclick="switchSection('admin')" class="btn-neon w-full py-2 rounded-xl font-ext
+                <div class="text-2xl text-rose-500 mb-2"><i cla
